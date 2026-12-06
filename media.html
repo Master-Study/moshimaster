@@ -1,0 +1,407 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MoshiMaster受験メディア。高校受験に役立つ情報や勉強法を発信します。">
+  <title>高校受験メディア | MoshiMaster</title>
+
+  <style>
+    :root {
+      --blue: #1d4ed8;
+      --blue-dark: #1e3a8a;
+      --blue-light: #eff6ff;
+      --text: #1f2937;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --background: #f8fafc;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont,
+                   "Segoe UI", "Noto Sans JP", sans-serif;
+      color: var(--text);
+      background: var(--background);
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1100px, 92%);
+      margin: 0 auto;
+    }
+
+    /* ヘッダー */
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .logo {
+      color: var(--blue);
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 0.95rem;
+    }
+
+    nav a:hover {
+      color: var(--blue);
+    }
+
+    /* メインビジュアル */
+    .hero {
+      padding: 72px 0;
+      background: linear-gradient(135deg, #eff6ff, #ffffff);
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: var(--blue-dark);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 18px 0 12px;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      line-height: 1.25;
+      color: var(--blue-dark);
+    }
+
+    .hero p {
+      margin: 0 auto;
+      max-width: 650px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    /* メインコンテンツ */
+    section {
+      padding: 52px 0;
+    }
+
+    .section-heading {
+      margin-bottom: 24px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: 1.8rem;
+      color: var(--text);
+    }
+
+    .section-heading p {
+      margin: 6px 0 0;
+      color: var(--muted);
+    }
+
+    /* 記事カード */
+    .articles {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .article-card {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--white);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .article-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(30, 58, 138, 0.08);
+    }
+
+    .article-number {
+      padding: 20px 24px;
+      background: var(--blue-light);
+      color: var(--blue-dark);
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+
+    .article-content {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .article-date {
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-bottom: 10px;
+    }
+
+    .category {
+      display: inline-block;
+      width: fit-content;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: var(--blue-dark);
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .article-content h3 {
+      margin: 0 0 12px;
+      font-size: 1.2rem;
+      line-height: 1.6;
+    }
+
+    .article-content p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .card-link {
+      display: inline-block;
+      margin-top: auto;
+      padding-top: 20px;
+      color: var(--blue);
+      font-weight: 700;
+    }
+
+    .card-link:hover {
+      color: var(--blue-dark);
+    }
+
+    /* メディアについて */
+    .notice {
+      padding: 24px;
+      border: 1px solid #bfdbfe;
+      border-radius: 16px;
+      background: var(--blue-light);
+    }
+
+    .notice h3 {
+      margin-top: 0;
+      color: var(--blue-dark);
+    }
+
+    .notice p {
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    /* フッター */
+    footer {
+      padding: 28px 0;
+      border-top: 1px solid var(--border);
+      background: var(--white);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    footer a:hover {
+      color: var(--blue);
+    }
+
+    /* スマートフォン */
+    @media (max-width: 700px) {
+      .header-inner {
+        padding: 14px 0;
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      nav {
+        gap: 12px;
+      }
+
+      .hero {
+        padding: 52px 0;
+      }
+
+      .articles {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 38px 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ヘッダー -->
+  <header>
+    <div class="container header-inner">
+      <a class="logo" href="index.html">MoshiMaster</a>
+
+      <nav aria-label="メインナビゲーション">
+        <a href="index.html#mock-exam">模試</a>
+        <a href="media.html">高校受験メディア</a>
+        <a href="blog.html">開発者ブログ</a>
+        <a href="index.html#about">サイトについて</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- メインビジュアル -->
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">MOSHIMASTER MEDIA</span>
+
+        <h1>高校受験を、<br>もっと面白く。</h1>
+
+        <p>
+          高校受験に役立つ情報や勉強法を発信。<br>
+          日々の学習から受験に向けた準備まで、
+          中学生の皆さんを応援します。
+        </p>
+      </div>
+    </section>
+
+    <!-- 記事一覧 -->
+    <section>
+      <div class="container">
+
+        <div class="section-heading">
+          <h2>受験メディア</h2>
+          <p>高校受験に役立つ記事をお届けします。</p>
+        </div>
+
+        <div class="articles">
+
+          <!-- media001 -->
+          <a href="media001.html" class="article-card">
+
+            <div class="article-number">
+              MOSHIMASTER MEDIA ｜ 001
+            </div>
+
+            <div class="article-content">
+
+              <div class="article-date">
+                2026年12月6日
+              </div>
+
+              <span class="category">
+                学習・受験準備
+              </span>
+
+              <h3>
+                高校受験の第一歩、まず4月は何から始める？
+                新中1・新中2・新中3ごとに紹介！
+              </h3>
+
+              <p>
+                新学年を迎える4月。新中1・新中2・新中3の
+                それぞれに合った学習や受験準備を紹介します。
+              </p>
+
+              <span class="card-link">
+                記事を読む →
+              </span>
+
+            </div>
+          </a>
+
+          <!-- 今後の記事追加用 -->
+          <!--
+          <a href="media002.html" class="article-card">
+            <div class="article-number">
+              MOSHIMASTER MEDIA ｜ 002
+            </div>
+            <div class="article-content">
+              <div class="article-date">公開日</div>
+              <span class="category">記事カテゴリー</span>
+              <h3>記事タイトル</h3>
+              <p>記事の概要を記載します。</p>
+              <span class="card-link">記事を読む →</span>
+            </div>
+          </a>
+          -->
+
+        </div>
+      </div>
+    </section>
+
+    <!-- メディアについて -->
+    <section>
+      <div class="container">
+
+        <div class="notice">
+          <h3>About MoshiMaster Media</h3>
+
+          <p>
+            MoshiMaster受験メディアでは、高校受験に関する情報や
+            学習のヒントを発信していきます。
+            中学生の皆さんが、自分の目標に向かって
+            学習を進めるための情報を提供することを目指しています。
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- フッター -->
+  <footer>
+    <div class="container footer-inner">
+
+      <span>© MoshiMaster</span>
+
+      <span>
+        <a href="privacy.html">プライバシーポリシー</a> ・
+        <a href="terms.html">利用規約</a> ・
+        <a href="contact.html">お問い合わせ</a>
+      </span>
+
+    </div>
+  </footer>
+
+</body>
+</html>
