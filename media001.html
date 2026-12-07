@@ -30,14 +30,48 @@
       border-bottom: 1px solid var(--border);
     }
     .container { width: min(900px, 92%); margin: 0 auto; }
-    .nav {
-      min-height: 68px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      padding: 12px 0;
+    .header-inner {
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.logo {
+  color: var(--blue);
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  text-decoration: none;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  font-size: 0.95rem;
+}
+
+nav a {
+  text-decoration: none;
+  font-weight: 600;
+}
+
+nav a:hover {
+  color: var(--blue);
+}
+
+@media (max-width: 700px) {
+  .header-inner {
+    padding: 14px 0;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  nav {
+    gap: 12px;
+  }
     }
     .logo {
       color: var(--blue-dark);
@@ -152,14 +186,16 @@
 </head>
 <body>
   <header>
-    <div class="container nav">
-      <a class="logo" href="index.html">MoshiMaster</a>
-      <nav aria-label="メインナビゲーション">
-        <a href="index.html#mock-exam">模試</a>
-        <a href="media.html">受験メディア</a>
-        <a href="index.html#about">MoshiMasterについて</a>
-      </nav>
-    </div>
+  <div class="container header-inner">
+    <a class="logo" href="index.html">MoshiMaster</a>
+
+    <nav aria-label="メインナビゲーション">
+      <a href="index.html#mock-exam">模試</a>
+      <a href="media.html">受験メディア</a>
+      <a href="blog.html">開発者ブログ</a>
+      <a href="index.html#about">サイトについて</a>
+    </nav>
+  </div>
   </header>
 
   <section class="hero">
