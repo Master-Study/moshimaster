@@ -1,10 +1,12 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="高校受験の第一歩。新中1・新中2・新中3が4月に取り組みたい勉強を紹介します。">
+  <meta name="description" content="高校受験の第一歩。新中1・新中2・新中3が4月に取り組みたい勉強や受験準備を紹介します。">
   <title>高校受験の第一歩、まず4月は何から始める？ | MoshiMaster</title>
+
   <style>
     :root {
       --blue: #1d4ed8;
@@ -16,290 +18,725 @@
       --background: #f8fafc;
       --white: #ffffff;
     }
-    * { box-sizing: border-box; }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
-      font-family: "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont,
+                   "Segoe UI", "Noto Sans JP", sans-serif;
       color: var(--text);
       background: var(--background);
-      line-height: 1.9;
+      line-height: 1.8;
     }
-    a { color: var(--blue); }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1100px, 92%);
+      margin: 0 auto;
+    }
+
+    /* ヘッダー */
     header {
       background: var(--white);
       border-bottom: 1px solid var(--border);
     }
-    .container { width: min(900px, 92%); margin: 0 auto; }
+
     .header-inner {
-  min-height: 72px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-}
-
-.logo {
-  color: var(--blue);
-  font-size: 1.45rem;
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  text-decoration: none;
-}
-
-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-  font-size: 0.95rem;
-}
-
-nav a {
-  text-decoration: none;
-  font-weight: 600;
-}
-
-nav a:hover {
-  color: var(--blue);
-}
-
-@media (max-width: 700px) {
-  .header-inner {
-    padding: 14px 0;
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  nav {
-    gap: 12px;
-  }
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
     }
+
     .logo {
-      color: var(--blue-dark);
-      font-size: 1.35rem;
+      color: var(--blue);
+      font-size: 1.45rem;
       font-weight: 800;
-      text-decoration: none;
-      letter-spacing: .02em;
+      letter-spacing: -0.04em;
     }
-    nav { display: flex; gap: 18px; flex-wrap: wrap; }
-    nav a { text-decoration: none; font-size: .92rem; font-weight: 600; }
-    nav a:hover { text-decoration: underline; }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 0.95rem;
+    }
+
+    nav a:hover {
+      color: var(--blue);
+    }
+
+    /* メインビジュアル */
     .hero {
+      padding: 64px 0;
       background: linear-gradient(135deg, #eff6ff, #ffffff);
-      padding: 42px 0 34px;
-      border-bottom: 1px solid var(--border);
     }
-    .category {
+
+    .hero-inner {
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
       display: inline-block;
-      background: var(--blue);
-      color: white;
+      padding: 5px 12px;
       border-radius: 999px;
-      padding: 3px 12px;
-      font-size: .8rem;
+      background: #dbeafe;
+      color: var(--blue-dark);
+      font-size: 0.85rem;
       font-weight: 700;
     }
+
     h1 {
+      margin: 20px 0 16px;
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      line-height: 1.4;
       color: var(--blue-dark);
-      font-size: clamp(1.65rem, 4.5vw, 2.25rem);
-      line-height: 1.5;
-      margin: 14px 0;
     }
-    .meta { color: var(--muted); font-size: .9rem; }
-    main { padding: 30px 0 54px; }
-    article, .grade-card, .summary, .toc {
-      background: var(--white);
+
+    .hero-description {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .article-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    /* 記事本文 */
+    main {
+      padding: 40px 0 60px;
+    }
+
+    .article-layout {
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    .article-body {
+      padding: 36px;
       border: 1px solid var(--border);
       border-radius: 16px;
+      background: var(--white);
     }
-    article { padding: clamp(18px, 4vw, 34px); }
-    .lead {
-      font-size: 1.05rem;
+
+    .article-body p {
+      margin: 0 0 24px;
+    }
+
+    .article-body h2 {
+      margin: 48px 0 20px;
+      padding: 12px 16px;
+      border-left: 5px solid var(--blue);
       background: var(--blue-light);
-      border-left: 4px solid var(--blue);
-      padding: 18px 20px;
-      border-radius: 8px;
-      margin: 0 0 26px;
-    }
-    .toc { padding: 18px 22px; margin: 0 0 28px; }
-    .toc h2 { font-size: 1.1rem; margin: 0 0 8px; color: var(--blue-dark); }
-    .toc ul { margin: 0; padding-left: 1.3em; }
-    .toc a { text-decoration: none; }
-    h2.section-title {
       color: var(--blue-dark);
-      font-size: 1.45rem;
+      font-size: 1.55rem;
       line-height: 1.5;
-      margin: 36px 0 16px;
-      padding-bottom: 9px;
-      border-bottom: 2px solid var(--blue);
     }
-    h3 { color: var(--blue); font-size: 1.15rem; margin: 22px 0 8px; }
-    p { margin: 0 0 16px; }
-    .grade-card { padding: 20px; margin: 18px 0; }
+
+    .article-body h3 {
+      margin: 32px 0 14px;
+      color: var(--text);
+      font-size: 1.2rem;
+    }
+
+    .article-body ul {
+      margin: 0 0 24px;
+      padding-left: 1.5em;
+    }
+
+    .article-body li {
+      margin-bottom: 10px;
+    }
+
+    .article-body strong {
+      color: var(--blue-dark);
+    }
+
+    /* 目次 */
+    .toc {
+      margin-bottom: 36px;
+      padding: 24px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--background);
+    }
+
+    .toc h2 {
+      margin: 0 0 16px;
+      padding: 0;
+      border: none;
+      background: none;
+      font-size: 1.2rem;
+    }
+
+    .toc ol {
+      margin: 0;
+      padding-left: 1.5em;
+    }
+
+    .toc li {
+      margin-bottom: 8px;
+    }
+
+    .toc a {
+      color: var(--blue);
+    }
+
+    .toc a:hover {
+      text-decoration: underline;
+    }
+
+    /* ポイント */
+    .point-box {
+      margin: 28px 0;
+      padding: 24px;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      background: var(--blue-light);
+    }
+
+    .point-box h3 {
+      margin-top: 0;
+      color: var(--blue-dark);
+    }
+
+    .point-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 学年別カード */
+    .grade-card {
+      margin: 28px 0;
+      padding: 24px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--white);
+    }
+
     .grade-label {
       display: inline-block;
+      margin-bottom: 12px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #dbeafe;
       color: var(--blue-dark);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .grade-card h3 {
+      margin: 0 0 16px;
+      font-size: 1.35rem;
+    }
+
+    .grade-card p {
+      margin-bottom: 16px;
+    }
+
+    .grade-card ul {
+      margin-bottom: 0;
+    }
+
+    /* まとめ */
+    .summary {
+      margin-top: 40px;
+      padding: 28px;
+      border: 1px solid #bfdbfe;
+      border-radius: 16px;
       background: var(--blue-light);
-      padding: 3px 10px;
-      border-radius: 7px;
-      font-weight: 800;
-      margin-bottom: 6px;
     }
-    ul.checklist { padding-left: 1.4em; margin: 8px 0 16px; }
-    ul.checklist li { margin: 7px 0; }
-    .important {
-      font-weight: 800;
-      text-decoration: underline;
-      text-decoration-color: #93c5fd;
-      text-decoration-thickness: 3px;
-      text-underline-offset: 3px;
+
+    .summary h2 {
+      margin-top: 0;
+      border: none;
+      background: none;
+      padding: 0;
+      color: var(--blue-dark);
     }
-    .point {
-      background: #f8fafc;
+
+    .summary p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 関連リンク */
+    .related {
+      margin-top: 36px;
+      padding: 24px;
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px 16px;
-      margin: 16px 0;
-    }
-    .point strong { color: var(--blue-dark); }
-    .summary { padding: 20px; margin-top: 28px; }
-    .summary h2 { color: var(--blue-dark); margin: 0 0 12px; font-size: 1.3rem; }
-    .summary-row { border-top: 1px solid var(--border); padding: 12px 0; }
-    .summary-row:first-of-type { border-top: 0; }
-    .summary-row strong { color: var(--blue); }
-    .back-link { display: inline-block; margin-top: 26px; font-weight: 700; text-decoration: none; }
-    .back-link:hover { text-decoration: underline; }
-    footer {
+      border-radius: 12px;
       background: var(--white);
-      border-top: 1px solid var(--border);
-      padding: 24px 0;
-      color: var(--muted);
-      font-size: .88rem;
-      text-align: center;
     }
-    footer a { margin: 0 8px; text-decoration: none; }
-    @media (max-width: 600px) {
-      .nav { justify-content: center; }
-      nav { justify-content: center; gap: 12px; }
-      article { padding: 18px; }
-      .hero { padding: 30px 0 24px; }
+
+    .related h2 {
+      margin: 0 0 16px;
+      padding: 0;
+      border: none;
+      background: none;
+      font-size: 1.2rem;
+    }
+
+    .related a {
+      color: var(--blue);
+      font-weight: 700;
+    }
+
+    .related a:hover {
+      color: var(--blue-dark);
+    }
+
+    /* フッター */
+    footer {
+      padding: 28px 0;
+      border-top: 1px solid var(--border);
+      background: var(--white);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    footer a:hover {
+      color: var(--blue);
+    }
+
+    /* スマートフォン */
+    @media (max-width: 700px) {
+      .header-inner {
+        padding: 14px 0;
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      nav {
+        gap: 12px;
+      }
+
+      .hero {
+        padding: 44px 0;
+      }
+
+      main {
+        padding: 24px 0 40px;
+      }
+
+      .article-body {
+        padding: 22px;
+      }
+
+      .article-body h2 {
+        font-size: 1.3rem;
+      }
+
+      .grade-card {
+        padding: 18px;
+      }
+
+      .summary {
+        padding: 20px;
+      }
     }
   </style>
 </head>
-<body>
-  <header>
-  <div class="container header-inner">
-    <a class="logo" href="index.html">MoshiMaster</a>
 
-    <nav aria-label="メインナビゲーション">
-      <a href="index.html#mock-exam">模試</a>
-      <a href="media.html">受験メディア</a>
-      <a href="blog.html">開発者ブログ</a>
-      <a href="index.html#about">サイトについて</a>
-    </nav>
-  </div>
+<body>
+
+  <!-- ヘッダー -->
+  <header>
+    <div class="container header-inner">
+      <a class="logo" href="index.html">MoshiMaster</a>
+
+      <nav aria-label="メインナビゲーション">
+        <a href="index.html#mock-exam">模試</a>
+        <a href="media.html">受験メディア</a>
+        <a href="blog.html">開発者ブログ</a>
+        <a href="index.html#about">サイトについて</a>
+      </nav>
+    </div>
   </header>
 
+  <!-- メインビジュアル -->
   <section class="hero">
     <div class="container">
-      <span class="category">受験メディア</span>
-      <h1>高校受験の第一歩、まず4月は何から始める？<br>新中1・新中2・新中3ごとに紹介！</h1>
-      <p class="meta">公開日：2026年12月6日　｜　Master-Study開発者</p>
+      <div class="hero-inner">
+
+        <span class="eyebrow">MOSHIMASTER MEDIA ｜ 001</span>
+
+        <h1>
+          高校受験の第一歩、<br>
+          まず4月は何から始める？<br>
+          新中1・新中2・新中3ごとに紹介！
+        </h1>
+
+        <p class="hero-description">
+          新学年を迎える4月。学年によって、取り組みたい勉強や受験準備は異なります。
+          それぞれの学年に合った4月の過ごし方を紹介します。
+        </p>
+
+        <div class="article-meta">
+          <span>公開日：2026年12月6日</span>
+          <span>カテゴリー：学習・受験準備</span>
+          <span>運営：MoshiMaster</span>
+        </div>
+
+      </div>
     </div>
   </section>
 
-  <main class="container">
-    <article>
-      <p class="lead">
-        4月は、新しい学年が始まる大切な時期です。<br>
-        「勉強を始めたいけれど、何から手をつければいいの？」と悩む人もいるのではないでしょうか。<br>
-        この記事では、<strong>新中1・新中2・新中3それぞれにおすすめの4月の学習</strong>を紹介します。
-      </p>
+  <main>
+    <div class="container">
+      <div class="article-layout">
 
-      <section class="toc" aria-label="目次">
-        <h2>この記事の内容</h2>
-        <ul>
-          <li><a href="#grade1">新中1：中学校の勉強に慣れよう</a></li>
-          <li><a href="#grade2">新中2：1年生の復習と新内容の準備</a></li>
-          <li><a href="#grade3">新中3：受験を意識した土台づくり</a></li>
-          <li><a href="#summary">まとめ</a></li>
-        </ul>
-      </section>
+        <article class="article-body">
 
-      <h2 class="section-title" id="grade1">新中1：まずは中学校の勉強に慣れよう</h2>
-      <div class="grade-card">
-        <span class="grade-label">新中学1年生</span>
-        <p>中学校では、小学校よりも授業の進み方や定期テストの形式が変わります。4月は、いきなり難しい問題に挑戦するよりも、<span class="important">学習習慣をつくり、基礎を固めること</span>が大切です。</p>
+          <!-- 導入 -->
+          <p>
+            4月は、新しい学年が始まる時期です。
+            クラスや授業が変わり、これまでとは違った学校生活がスタートします。
+          </p>
 
-        <h3>① 小学校の内容を軽く振り返る</h3>
-        <p>算数の計算や、英語の基本的な単語・表現など、これまで学んだ内容を確認してみましょう。苦手なところが見つかったら、少しずつ復習しておくと安心です。</p>
+          <p>
+            そんな4月に、「何から勉強を始めればいいのだろう？」
+            と考える人もいるのではないでしょうか。
+          </p>
 
-        <h3>② 英語・数学の基礎を大切にする</h3>
-        <p>英語や数学は、前に学んだ内容を使って次の単元を学ぶことが多い教科です。<strong>わからないところをそのままにしない</strong>ことを意識しましょう。</p>
+          <p>
+            特に高校受験を意識する場合、学年によって取り組むべき内容は変わります。
+            新中1なら中学校の勉強への準備、新中2なら1年生の復習、
+            新中3なら受験を見据えた学習習慣づくりが重要になります。
+          </p>
 
-        <h3>③ 毎日少しずつ勉強する習慣をつくる</h3>
-        <p>最初は、1日10〜20分程度の家庭学習から始めるのも一つの方法です。無理なく続けられる時間を決めてみましょう。</p>
+          <p>
+            今回は、新中1・新中2・新中3のそれぞれについて、
+            4月に取り組みたい勉強や準備を紹介します。
+          </p>
 
-        <div class="point"><strong>4月のポイント：</strong>中学校生活に慣れながら、基礎と学習習慣を身につけよう。</div>
+          <!-- 目次 -->
+          <div class="toc">
+            <h2>この記事の目次</h2>
+            <ol>
+              <li><a href="#junior1">新中1：中学校の勉強に慣れよう</a></li>
+              <li><a href="#junior2">新中2：中1の復習を始めよう</a></li>
+              <li><a href="#junior3">新中3：高校受験を意識しよう</a></li>
+              <li><a href="#common">全学年に共通する4月のポイント</a></li>
+              <li><a href="#summary">まとめ</a></li>
+            </ol>
+          </div>
+
+          <!-- 新中1 -->
+          <h2 id="junior1">
+            1. 新中1：中学校の勉強に慣れよう
+          </h2>
+
+          <div class="grade-card">
+            <span class="grade-label">新中学1年生</span>
+
+            <h3>まずは中学校の学習習慣をつくる</h3>
+
+            <p>
+              小学校を卒業し、中学校に入学する新中1。
+              4月は高校受験について深く考えるよりも、
+              まず中学校の勉強に慣れることを優先しましょう。
+            </p>
+
+            <ul>
+              <li>小学校の算数・国語の苦手分野を確認する</li>
+              <li>英語のアルファベットや基本的な単語に触れる</li>
+              <li>毎日少しずつ机に向かう習慣をつくる</li>
+              <li>学校の授業で習った内容をその日のうちに復習する</li>
+            </ul>
+          </div>
+
+          <h3>小学校の内容を確認しておこう</h3>
+
+          <p>
+            中学校の授業は、小学校で学んだ内容を土台として進みます。
+            特に算数では、分数・小数の計算や割合などが重要です。
+          </p>
+
+          <p>
+            苦手な部分があれば、4月のうちに少しずつ確認しておきましょう。
+            すべてを完璧にする必要はありません。
+            まずは自分がどこでつまずきやすいのかを知ることが大切です。
+          </p>
+
+          <h3>英語に少しずつ触れてみよう</h3>
+
+          <p>
+            中学校では英語の学習が本格的になります。
+            アルファベットや基本的な単語、簡単な英文に触れておくと、
+            授業への入り口がスムーズになるでしょう。
+          </p>
+
+          <div class="point-box">
+            <h3>新中1の4月のポイント</h3>
+            <p>
+              <strong>「勉強する習慣」を身につけることが最優先。</strong>
+              最初から長時間勉強する必要はありません。
+              短い時間でも、毎日続けることを意識しましょう。
+            </p>
+          </div>
+
+          <!-- 新中2 -->
+          <h2 id="junior2">
+            2. 新中2：中1の復習を始めよう
+          </h2>
+
+          <div class="grade-card">
+            <span class="grade-label">新中学2年生</span>
+
+            <h3>1年生の内容を振り返る</h3>
+
+            <p>
+              新中2になると、中学校生活にも慣れてきます。
+              しかし、1年生で学んだ内容が十分に定着していない場合、
+              2年生の授業で苦労することがあります。
+            </p>
+
+            <ul>
+              <li>中1の定期テストや問題集を見直す</li>
+              <li>数学の計算や英語の基本文法を復習する</li>
+              <li>理科・社会の重要語句を確認する</li>
+              <li>苦手科目や苦手単元を整理する</li>
+            </ul>
+          </div>
+
+          <h3>中1の苦手を放置しない</h3>
+
+          <p>
+            例えば、数学の方程式や英語の基本文法などは、
+            その後の学習にも関係してきます。
+          </p>
+
+          <p>
+            4月は新しい内容が始まる時期ですが、
+            以前の学年の内容を復習する機会としても活用できます。
+          </p>
+
+          <h3>定期テストに向けた準備を始めよう</h3>
+
+          <p>
+            中2では、学校の定期テストも重要です。
+            テスト直前にまとめて勉強するのではなく、
+            授業の復習を日常的に行うことで、負担を分散できます。
+          </p>
+
+          <div class="point-box">
+            <h3>新中2の4月のポイント</h3>
+            <p>
+              <strong>中1の復習と、中2の授業の予習・復習を両立する。</strong>
+              苦手分野を整理し、今後の学習につなげましょう。
+            </p>
+          </div>
+
+          <!-- 新中3 -->
+          <h2 id="junior3">
+            3. 新中3：高校受験を意識しよう
+          </h2>
+
+          <div class="grade-card">
+            <span class="grade-label">新中学3年生</span>
+
+            <h3>受験生としての学習計画を考える</h3>
+
+            <p>
+              新中3は、高校受験を控えた最後の中学校生活が始まります。
+              4月から受験を意識した学習を進めていきたいところです。
+            </p>
+
+            <ul>
+              <li>中1・中2の学習内容を振り返る</li>
+              <li>5科目の得意・苦手を整理する</li>
+              <li>志望校について調べ始める</li>
+              <li>模試や定期テストの活用方法を考える</li>
+              <li>無理のない年間学習計画を立てる</li>
+            </ul>
+          </div>
+
+          <h3>まずは自分の現在地を確認しよう</h3>
+
+          <p>
+            受験勉強を始める際、いきなり難しい問題に取り組む必要はありません。
+            まずは今までに学んだ内容を確認し、
+            どの科目・単元が得意なのか、どこに課題があるのかを整理しましょう。
+          </p>
+
+          <p>
+            学校の定期テストや模試の結果、問題集の正答率なども、
+            自分の学習状況を把握するための参考になります。
+          </p>
+
+          <h3>志望校について調べてみよう</h3>
+
+          <p>
+            高校受験では、学校によって入試制度や特色が異なります。
+            4月の段階で志望校が決まっていなくても問題ありません。
+          </p>
+
+          <p>
+            気になる高校の学校説明会や公式サイトなどを確認し、
+            自分がどのような高校生活を送りたいのか考えてみましょう。
+          </p>
+
+          <h3>最初から勉強量を増やしすぎない</h3>
+
+          <p>
+            受験生になったからといって、
+            4月から急に長時間の勉強を始める必要はありません。
+          </p>
+
+          <p>
+            部活動や学校生活との両立も大切です。
+            まずは毎日の学習時間を安定させ、
+            徐々に学習内容や時間を調整していきましょう。
+          </p>
+
+          <div class="point-box">
+            <h3>新中3の4月のポイント</h3>
+            <p>
+              <strong>受験勉強の土台をつくること。</strong>
+              自分の得意・苦手を把握し、1年間の見通しを立てましょう。
+            </p>
+          </div>
+
+          <!-- 全学年共通 -->
+          <h2 id="common">
+            4. 全学年に共通する4月のポイント
+          </h2>
+
+          <p>
+            学年によって学習内容は異なりますが、
+            どの学年にも共通する大切なポイントがあります。
+          </p>
+
+          <h3>① 学習習慣をつくる</h3>
+
+          <p>
+            まずは、毎日勉強する時間を決めてみましょう。
+            学校の宿題や授業の復習から始めるだけでも構いません。
+          </p>
+
+          <p>
+            大切なのは、無理なく続けられる習慣をつくることです。
+          </p>
+
+          <h3>② 苦手な内容を把握する</h3>
+
+          <p>
+            苦手な科目や単元を把握しておくと、
+            今後の学習計画を立てやすくなります。
+          </p>
+
+          <p>
+            すぐに克服できなくても大丈夫です。
+            まずは「何が苦手なのか」を明確にすることから始めましょう。
+          </p>
+
+          <h3>③ 学校の授業を大切にする</h3>
+
+          <p>
+            高校受験に向けて勉強する場合でも、
+            学校の授業や定期テストをおろそかにしないことが重要です。
+          </p>
+
+          <p>
+            学校で学ぶ内容をしっかり理解することが、
+            基礎学力の向上につながります。
+          </p>
+
+          <h3>④ 自分に合った勉強方法を見つける</h3>
+
+          <p>
+            友達と同じ勉強方法が、自分にも合うとは限りません。
+            問題集を解く、ノートにまとめる、音読するなど、
+            さまざまな方法を試してみましょう。
+          </p>
+
+          <p>
+            自分が理解しやすく、継続しやすい方法を見つけることが大切です。
+          </p>
+
+          <!-- まとめ -->
+          <div class="summary" id="summary">
+            <h2>5. まとめ：4月は新しいスタートの月</h2>
+
+            <p>
+              4月は、新しい学年が始まる大切な時期です。
+              それぞれの学年に合った学習を進めていきましょう。
+            </p>
+
+            <ul>
+              <li><strong>新中1：</strong>中学校の勉強に慣れ、学習習慣をつくる</li>
+              <li><strong>新中2：</strong>中1の復習を行い、苦手分野を整理する</li>
+              <li><strong>新中3：</strong>高校受験を意識し、学習計画を立てる</li>
+            </ul>
+
+            <p>
+              最初から完璧を目指す必要はありません。
+              少しずつ学習を進め、自分の目標に向かって取り組んでいきましょう。
+            </p>
+
+            <p>
+              MoshiMasterでは、今後も高校受験や学習に役立つ情報を発信していきます。
+            </p>
+          </div>
+
+        </article>
+
+        <!-- 関連リンク -->
+        <div class="related">
+          <h2>関連記事・関連ページ</h2>
+
+          <ul>
+            <li>
+              <a href="media.html">受験メディアの記事一覧へ →</a>
+            </li>
+            <li>
+              <a href="index.html#mock-exam">MoshiMasterの模試について →</a>
+            </li>
+            <li>
+              <a href="index.html">MoshiMasterトップページへ →</a>
+            </li>
+          </ul>
+        </div>
+
       </div>
-
-      <h2 class="section-title" id="grade2">新中2：1年生の復習と新内容の準備をしよう</h2>
-      <div class="grade-card">
-        <span class="grade-label">新中学2年生</span>
-        <p>中学2年生は、学習内容がさらに難しくなっていく学年です。4月は、<span class="important">中学1年生で学んだ内容のうち、苦手な部分を確認する</span>ことから始めましょう。</p>
-
-        <h3>① 中学1年生の苦手分野を復習する</h3>
-        <p>定期テストや問題集を見直し、間違えた問題や理解が不十分な単元を確認しましょう。全部を一度に復習するのではなく、優先順位をつけるのがおすすめです。</p>
-
-        <h3>② 新しい単元に向けて準備する</h3>
-        <p>数学では連立方程式や一次関数、英語では新しい文法事項など、これから学ぶ内容に備えて、関連する基礎を確認しておくと学習が進めやすくなります。</p>
-
-        <h3>③ 定期テストを意識しよう</h3>
-        <p>定期テスト直前だけでなく、普段から授業内容を振り返る習慣をつけましょう。また、少しずつ高校について調べ始めるのもよいでしょう。</p>
-
-        <div class="point"><strong>4月のポイント：</strong>1年生の苦手を減らし、2年生の学習をよいスタートにしよう。</div>
-      </div>
-
-      <h2 class="section-title" id="grade3">新中3：受験を意識した土台づくりを始めよう</h2>
-      <div class="grade-card">
-        <span class="grade-label">新中学3年生</span>
-        <p>中学3年生は、高校受験に向けて準備を進める学年です。4月から受験勉強を始めるなら、まずは<span class="important">中学1・2年生の内容を振り返り、自分の現在地を知ること</span>が重要です。</p>
-
-        <h3>① 1・2年生の内容を復習する</h3>
-        <p>5教科の基礎を確認し、苦手単元を洗い出しましょう。特に、積み重ねが大切な英語・数学は、早めに復習を進めることが役立ちます。</p>
-
-        <h3>② 志望校や入試制度について調べる</h3>
-        <p>気になる高校の教育内容や通学方法、入試制度などを調べてみましょう。入試の仕組みや評価方法は都道府県によって異なるため、<strong>自分が受験する地域の公式情報を確認する</strong>ことが大切です。</p>
-
-        <h3>③ 模試などで現在の学力を確認する</h3>
-        <p>模試を受ける機会があれば、結果を今後の学習に活用しましょう。点数だけでなく、どの単元で間違えたのかを見直すことで、次に取り組むべきことが見えてきます。</p>
-
-        <h3>④ 続けられる学習計画を立てる</h3>
-        <p>毎日の学習時間や、週ごとの復習目標を決めてみましょう。最初から完璧な計画を作るよりも、実行しながら調整することが大切です。</p>
-
-        <div class="point"><strong>4月のポイント：</strong>受験に向けて、基礎の復習・情報収集・学習計画をスタートしよう。</div>
-      </div>
-
-      <section class="summary" id="summary">
-        <h2>まとめ：4月は「今の学年に合った一歩」から</h2>
-        <div class="summary-row"><strong>新中1：</strong>中学校生活に慣れ、基礎と学習習慣をつくる。</div>
-        <div class="summary-row"><strong>新中2：</strong>1年生の苦手を復習し、新しい学習に備える。</div>
-        <div class="summary-row"><strong>新中3：</strong>1・2年生の復習を進め、受験情報と計画を整える。</div>
-        <p style="margin-top:14px;">大切なのは、最初から無理をしすぎず、少しずつ継続することです。自分の学年や課題に合わせて、できることから始めてみましょう。</p>
-        <p><strong>MoshiMaster</strong>では、これからも高校受験や学習に役立つ情報を発信していきます。</p>
-      </section>
-
-      <a class="back-link" href="media.html">← 受験メディア一覧へ戻る</a>
-    </article>
+    </div>
   </main>
 
+  <!-- フッター -->
   <footer>
-    <div class="container">
-      <p>© MoshiMaster</p>
-      <p>
-        <a href="privacy.html">プライバシーポリシー</a>
-        <a href="terms.html">利用規約</a>
+    <div class="container footer-inner">
+
+      <span>© MoshiMaster</span>
+
+      <span>
+        <a href="privacy.html">プライバシーポリシー</a> ・
+        <a href="terms.html">利用規約</a> ・
         <a href="contact.html">お問い合わせ</a>
-      </p>
+      </span>
+
     </div>
   </footer>
+
 </body>
 </html>
